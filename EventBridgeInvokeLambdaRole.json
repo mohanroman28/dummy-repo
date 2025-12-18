@@ -1,0 +1,54 @@
+// The Lambda’s execution role must have permission to call sso-admin:create_account_assignment
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect":   "Allow",
+      "Action":   "sso-admin:CreateAccountAssignment",
+      "Resource": "*"
+    }
+  ]
+}
+
+
+// required IAM permissions for Lambda2
+
+// must attach to Lambda2 role:
+
+{
+  "Effect": "Allow",
+  "Action": [
+    "sso-admin:DeleteAccountAssignment",
+    "sso:Describe*",
+    "sso-directory:*"
+  ],
+  "Resource": "*"
+}
+
+
+
+# EventBridgeInvokeLambdaRole
+# trust policy
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "scheduler.amazonaws.com"
+      },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+# LambdaInvokePolicy
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "lambda:InvokeFunction",
+      "Resource": "arn:aws:lambda:us-east-1:514423426532:function:Lambda-trigger-sns"
+    }
+  ]
+}
